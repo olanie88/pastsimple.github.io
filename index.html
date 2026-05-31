@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Past Simple - Children's Day</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f8ff;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        text-align: center;
+        color: #2c3e50;
+    }
+
+    .question {
+        margin: 20px 0;
+        padding: 15px;
+        background: #eef5ff;
+        border-radius: 10px;
+    }
+
+    .question p {
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
+
+    label {
+        display: block;
+        margin: 5px 0;
+        cursor: pointer;
+    }
+
+    button {
+        display: block;
+        margin: 30px auto;
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        background: #3498db;
+        color: white;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #2980b9;
+    }
+
+    #result {
+        text-align: center;
+        font-size: 22px;
+        font-weight: bold;
+        margin-top: 20px;
+    }
+
+    .correct {
+        background-color: #d4edda;
+    }
+
+    .wrong {
+        background-color: #f8d7da;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Past Simple – Children's Day Around the World</h1>
+<p><strong>Choose the correct verb form.</strong></p>
+
+<form id="quiz">
+
+<div class="question" id="q1">
+<p>1. Children _____ football on Children's Day.</p>
+<label><input type="radio" name="q1" value="correct"> played</label>
+<label><input type="radio" name="q1" value="wrong"> play</label>
+</div>
+
+<div class="question" id="q2">
+<p>2. We _____ a science museum.</p>
+<label><input type="radio" name="q2" value="correct"> visited</label>
+<label><input type="radio" name="q2" value="wrong"> visit</label>
+</div>
+
+<div class="question" id="q3">
+<p>3. My sister _____ a teddy bear.</p>
+<label><input type="radio" name="q3" value="correct"> received</label>
+<label><input type="radio" name="q3" value="wrong"> receive</label>
+</div>
+
+<div class="question" id="q4">
+<p>4. They _____ a puppet show.</p>
+<label><input type="radio" name="q4" value="correct"> watched</label>
+<label><input type="radio" name="q4" value="wrong"> watch</label>
+</div>
+
+<div class="question" id="q5">
+<p>5. The teacher _____ fun activities.</p>
+<label><input type="radio" name="q5" value="correct"> organized</label>
+<label><input type="radio" name="q5" value="wrong"> organize</label>
+</div>
+
+<div class="question" id="q6">
+<p>6. I _____ a big piece of cake.</p>
+<label><input type="radio" name="q6" value="correct"> ate</label>
+<label><input type="radio" name="q6" value="wrong"> eat</label>
+</div>
+
+<div class="question" id="q7">
+<p>7. The children _____ songs together.</p>
+<label><input type="radio" name="q7" value="correct"> sang</label>
+<label><input type="radio" name="q7" value="wrong"> sing</label>
+</div>
+
+<div class="question" id="q8">
+<p>8. Our family _____ to the seaside.</p>
+<label><input type="radio" name="q8" value="correct"> travelled</label>
+<label><input type="radio" name="q8" value="wrong"> travel</label>
+</div>
+
+<div class="question" id="q9">
+<p>9. We _____ the celebration.</p>
+<label><input type="radio" name="q9" value="correct"> enjoyed</label>
+<label><input type="radio" name="q9" value="wrong"> enjoy</label>
+</div>
+
+<div class="question" id="q10">
+<p>10. Parents _____ small presents to their children.</p>
+<label><input type="radio" name="q10" value="correct"> gave</label>
+<label><input type="radio" name="q10" value="wrong"> give</label>
+</div>
+
+<button type="button" onclick="checkAnswers()">Check Answers</button>
+
+</form>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+function checkAnswers() {
+    let score = 0;
+
+    for (let i = 1; i <= 10; i++) {
+        const question = document.getElementById("q" + i);
+        const selected = document.querySelector('input[name="q'+i+'"]:checked');
+
+        question.classList.remove("correct", "wrong");
+
+        if (selected) {
+            if (selected.value === "correct") {
+                score++;
+                question.classList.add("correct");
+            } else {
+                question.classList.add("wrong");
+            }
+        }
+    }
+
+    document.getElementById("result").innerHTML =
+        "Your score: " + score + " / 10";
+}
+</script>
+
+</body>
+</html>
